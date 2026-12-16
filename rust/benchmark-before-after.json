@@ -1,0 +1,171 @@
+{
+  "repo": "eu-vat-siret-peppol-mcp",
+  "generatedAt": "2026-12-16T16:15:00.135Z",
+  "environment": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "nodeVersion": "v22.23.4"
+  },
+  "parity": {
+    "totalChecks": 25,
+    "passed": 25,
+    "failed": 0,
+    "checks": [
+      {
+        "name": "CLI --help exact stdout & exit code",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI no-args help exact stdout",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (valid FR: FR81775670417) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (valid FR lowercase+spaces: fr 81-775 670 417) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (valid FR OVH: FR22424761419) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (valid FR alpha key: FRXX424761419) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (valid BE: BE0202239951) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (valid DE: DE129274202) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (valid AT: ATU12345678) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (valid IE legacy +: IE1+23456A) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (valid NL: NL123456789B01) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (valid XI GD: XIGD123) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (invalid format DE: DE123) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (invalid format BE leading 9: BE9999999999) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (bad FR mod-97 key: FR00775670417) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (unsupported country US: US123456789) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI syntax (single char prefix: X) exact JSON parity",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI vat offline SYNTAX_GUARD (bad FR mod-97)",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI vat offline SYNTAX_GUARD (unsupported country)",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI siren offline INVALID_SIREN_LENGTH",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI peppol offline QUERY_REQUIRED",
+        "status": "PASS"
+      },
+      {
+        "name": "CLI company offline empty bundle + deterministic SHA-256 verification",
+        "status": "PASS"
+      },
+      {
+        "name": "MCP stdio (--mcp) full JSON-RPC 2.0 session parity",
+        "status": "PASS"
+      },
+      {
+        "name": "MCP stdio (mcp) full JSON-RPC 2.0 session parity",
+        "status": "PASS"
+      },
+      {
+        "name": "MCP stdio malformed JSON parse error (-32700) parity",
+        "status": "PASS"
+      }
+    ]
+  },
+  "footprint": {
+    "nodeSourceBytes": 14132,
+    "nodeRuntimeBinaryBytes": 113002944,
+    "nodeRuntimeBinaryMb": 107.77,
+    "rustBinaryBytes": 421280,
+    "rustBinaryKb": 411.41
+  },
+  "benchmarks": {
+    "cliSyntax": {
+      "command": "syntax FR81775670417",
+      "beforeNode": {
+        "runs": 10,
+        "p50Ms": 33.31,
+        "minMs": 32.32,
+        "maxMs": 35.68,
+        "meanMs": 33.46,
+        "peakRssBytes": 43991040,
+        "peakRssMb": 41.95
+      },
+      "afterRust": {
+        "runs": 10,
+        "p50Ms": 2.37,
+        "minMs": 2.21,
+        "maxMs": 2.53,
+        "meanMs": 2.38,
+        "peakRssBytes": 1867776,
+        "peakRssMb": 1.78
+      },
+      "speedupP50x": 14.05,
+      "rssReductionx": 23.55
+    },
+    "mcpStdioSession": {
+      "command": "--mcp (9 JSON-RPC lines)",
+      "beforeNode": {
+        "runs": 10,
+        "p50Ms": 35.9,
+        "minMs": 34.78,
+        "maxMs": 37.59,
+        "meanMs": 36.1,
+        "peakRssBytes": 45170688,
+        "peakRssMb": 43.08
+      },
+      "afterRust": {
+        "runs": 10,
+        "p50Ms": 2.68,
+        "minMs": 2.51,
+        "maxMs": 2.84,
+        "meanMs": 2.67,
+        "peakRssBytes": 2015232,
+        "peakRssMb": 1.92
+      },
+      "speedupP50x": 13.4,
+      "rssReductionx": 22.41
+    }
+  }
+}

@@ -1,0 +1,18 @@
+[package]
+name = "eu-vat-siret-peppol-mcp"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Native Rust CLI & Model Context Protocol (MCP) server verifying EU VAT (EC VIES 27+XI), France INSEE SIREN/SIRET, DILA BODACC insolvency, and OpenPeppol SMP."
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "z"
+strip = true
+panic = "abort"
