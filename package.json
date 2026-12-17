@@ -1,5 +1,6 @@
 {
   "name": "@oriancy/eu-vat-siret-peppol-mcp",
+  "mcpName": "io.github.oriancy/eu-vat-siret-peppol-mcp",
   "version": "1.0.0",
   "description": "Zero-dependency MIT CLI & Model Context Protocol (MCP) server verifying EU VAT (EC VIES 27+XI), France INSEE SIREN/SIRET, DILA BODACC insolvency, OpenPeppol SMP, GLEIF LEI & Nordic registries.",
   "type": "module",
@@ -7,6 +8,13 @@
     "eu-vat-peppol-mcp": "./bin/cli.mjs"
   },
   "exports": "./src/index.mjs",
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
   "scripts": {
     "test": "node --test test.mjs"
   },
@@ -23,10 +31,17 @@
     "hubspot",
     "kyb"
   ],
+  "author": "Oriancy <contact@oriancy.com> (https://certivat.oriancy.com/)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/oriancy/eu-vat-siret-peppol-mcp.git"
+    "url": "git+https://github.com/oriancy/eu-vat-siret-peppol-mcp.git"
   },
-  "homepage": "https://certivat.oriancy.com/check"
+  "homepage": "https://certivat.oriancy.com/check",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
