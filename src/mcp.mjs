@@ -58,12 +58,13 @@ export async function handleMcpRequest(req, fetchImpl = fetch) {
         protocolVersion: "2024-11-05",
         capabilities: { tools: {} },
         serverInfo: { name: "eu-vat-siret-peppol-mcp", version: "1.0.0" },
+        instructions: "Read-only EU B2B compliance verifier (VIES EU VAT, France INSEE SIREN/SIRET + DILA BODACC insolvency, OpenPeppol SMP Directory). Use verify_eu_company_bundle for a full multi-registry check with SHA-256 audit digest, or an individual tool for a single lookup. All tools are read-only and idempotent with zero write side effects.",
       },
     };
   }
   if (req?.method === "notifications/initialized") return null;
   if (req?.method === "tools/list") {
-    return { jsonrpc: "2.0", id, result: { tools: MCP_TOOLS } };
+    return { jsonrpc: "2.0", id, result: { tools: MCP_TOOLS.map((t) => ({ annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true }, ...t })) } };
   }
   if (req?.method === "tools/call") {
     const name = req?.params?.name;
