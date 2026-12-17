@@ -1,5 +1,7 @@
 # EU VAT (VIES), France SIREN/BODACC & OpenPeppol CLI + MCP Server
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/@oriancy/eu-vat-siret-peppol-mcp/badge)](https://glama.ai/mcp/servers/@oriancy/eu-vat-siret-peppol-mcp)
+
 Zero-dependency open-source (**MIT**) Node.js **CLI** and **Model Context Protocol (MCP) server** verifying European B2B companies directly against official sovereign registries — **zero API keys required, zero personal PII collected**.
 
 Built for **Belgium 2026 Mandatory Peppol**, **France 2026–2027 Facturation Électronique (SIREN/SIRET + BODACC)**, **Germany E-Rechnung**, **Spain VeriFactu**, KYB automation, and AI agents (`Claude Desktop`, `Cursor`, `Windsurf`, `Codex`, `n8n`, `HubSpot Breeze`).
